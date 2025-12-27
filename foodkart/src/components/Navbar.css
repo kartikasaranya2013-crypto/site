@@ -1,0 +1,71 @@
+.navbar {
+    background: var(--card-bg);
+    height: 80px;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-name {
+    font-weight: 500;
+    color: var(--secondary);
+}
+
+.cart-link {
+    position: relative;
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: var(--primary);
+    color: white;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.logout-btn {
+    background: none;
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+.logout-btn:hover {
+    color: var(--primary);
+}
+
+.auth-links {
+    display: flex;
+    gap: 10px;
+}
