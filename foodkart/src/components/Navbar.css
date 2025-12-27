@@ -36,6 +36,17 @@
     color: var(--secondary);
 }
 
+.nav-icon-link {
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.nav-icon-link:hover {
+    color: var(--primary);
+}
+
 .cart-link {
     position: relative;
     color: var(--secondary);

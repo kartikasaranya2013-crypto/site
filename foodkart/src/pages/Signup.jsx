@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import './Auth.css';
 
 const Signup = () => {
@@ -13,6 +14,7 @@ const Signup = () => {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const { signup } = useAuth();
+    const { addToast } = useToast();
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
@@ -27,6 +29,7 @@ const Signup = () => {
         setLoading(true);
         try {
             await signup(formData.name, formData.email, formData.password);
+            addToast('Account created successfully!', 'success');
             navigate('/');
         } catch (err) {
             console.error("Signup Error:", err);

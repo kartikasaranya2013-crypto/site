@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import './Auth.css';
 
 const Login = () => {
@@ -9,6 +10,7 @@ const Login = () => {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const { login } = useAuth();
+    const { addToast } = useToast();
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
@@ -17,6 +19,7 @@ const Login = () => {
         setLoading(true);
         try {
             await login(email, password);
+            addToast('Welcome back!', 'success');
             navigate('/');
         } catch (err) {
             setError(err.message || 'Failed to login');
